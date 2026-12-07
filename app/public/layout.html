@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}} · Doggo Supplies</title>
+    <link rel="stylesheet" href="/static/app.css" />
+    <script>
+      window.RUM_CONFIG = {{RUM_CONFIG}};
+    </script>
+    <script src="/static/rum.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand">🐶 Doggo Supplies</a>
+      <nav>
+        <a href="/login" data-dd-action-name="nav_login">Sign in</a>
+        <a href="/cart" data-dd-action-name="nav_cart">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </header>
+    <main>{{CONTENT}}</main>
+    <footer>Sandbox app for RUM Operations configured in Datadog, not in code.</footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

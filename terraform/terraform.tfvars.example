@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and adjust.
+datadog_api_url = "https://api.datadoghq.com/"
+
+# Attach operations to an app you already have instead of creating one:
+# create_rum_application      = false
+# existing_rum_application_id = "00000000-0000-0000-0000-000000000000"
+
+# Link operations to existing journeys (operation name => journey ID):
+# journey_links = {
+#   checkout = "<journey_id>"
+# }

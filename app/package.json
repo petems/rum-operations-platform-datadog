@@ -1,0 +1,10 @@
+{
+  "name": "doggo-supplies-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dummy ecommerce app emitting vanilla RUM events for platform-side RUM Operations",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": { "node": ">=22" }
+}

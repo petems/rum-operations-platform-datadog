@@ -1,0 +1,15 @@
+display_name: Add to cart
+description: Clicking "Add to cart" until the cart API confirms the item.
+tags:
+  - team:catalogue
+  - journey:purchase
+steps:
+  - type: start
+    nodes:
+      - query: "@type:action @action.name:\"click on add_to_cart\""
+  - type: stop
+    nodes:
+      - query: "@type:resource @resource.method:POST @resource.url_path:/api/cart @resource.status_code:200"
+  - type: error
+    nodes:
+      - query: "@type:resource @resource.method:POST @resource.url_path:/api/cart @resource.status_code:>=500"

@@ -1,0 +1,19 @@
+# Adopting an operation someone created in the UI (or via MCP / the API):
+#
+#   1. ../scripts/rum-ops.sh export <name> > operations/<name>.json
+#   2. Rename this file to imports.tf and add one block per operation:
+#
+# import {
+#   to = module.rum_operations.datadog_rum_operation.this["<name>"]
+#   id = "<operation_id>"
+# }
+#
+#   3. make plan  -> should show the import with no (or only tag) changes
+#   4. make apply -> then delete the import block
+#
+# Journey links import as "<operation_id>:<journey_id>":
+#
+# import {
+#   to = module.rum_operations.datadog_rum_operation_journey_link.this["<name>"]
+#   id = "<operation_id>:<journey_id>"
+# }

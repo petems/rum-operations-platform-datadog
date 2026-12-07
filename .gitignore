@@ -1,0 +1,17 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+terraform.tfvars
+imports.tf
+.terraform.tfstate.lock.info
+
+# App
+node_modules/
+.env
+traffic/test-results/
+traffic/playwright-report/
+.DS_Store

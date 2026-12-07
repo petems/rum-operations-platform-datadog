@@ -1,0 +1,18 @@
+{
+  "data": {
+    "type": "operations",
+    "attributes": {
+      "name": "wishlist_add_api_demo",
+      "display_name": "Wishlist add (API demo)",
+      "description": "Created via the raw API to show drift: Terraform does not know about this one. Adopt it with `scripts/rum-ops.sh export` + an import block, or delete it.",
+      "application_id": "REPLACE_WITH_RUM_APPLICATION_ID",
+      "tags": ["team:catalogue", "created_via:api"],
+      "journey_rum": {
+        "rum_steps": [
+          { "type": "start", "nodes": [{ "query": "@type:action @action.name:\"click on add_to_cart\"" }] },
+          { "type": "stop", "nodes": [{ "query": "@type:resource @resource.url_path:/api/cart @resource.status_code:200" }] }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Platform team reviews every operation change; app teams own their own files.
+/terraform/                         @your-org/observability-platform
+/terraform/operations/checkout.yaml @your-org/payments @your-org/observability-platform

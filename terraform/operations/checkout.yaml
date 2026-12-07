@@ -1,0 +1,27 @@
+# Checkout: from landing on /checkout to the order confirmation page.
+# Owner: payments. Every query matches events the RUM SDK collects automatically.
+display_name: Checkout
+description: From opening the checkout page to seeing the order confirmation.
+category: form_submission
+tags:
+  - team:payments
+  - journey:purchase
+steps:
+  - type: start
+    nodes:
+      - query: "@type:view @view.url_path:/checkout"
+  - type: stop
+    nodes:
+      - query: "@type:view @view.url_path:/order/confirmation"
+  # Fail only when a decline follows a Pay click, within a minute.
+  - type: error
+    composite:
+      kind: in_order
+      max_window_ms: 60000
+      predicates:
+        - query: "@type:action @action.name:\"click on pay\""
+        - query: "@type:error @error.message:*declined*"
+  # Leaving checkout to go back to the cart counts as abandoning it.
+  - type: abandoned
+    nodes:
+      - query: "@type:action @action.name:\"click on back_to_cart\""

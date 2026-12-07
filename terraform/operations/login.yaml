@@ -1,0 +1,16 @@
+display_name: Sign in
+description: Submitting the sign-in form until the account page loads.
+category: form_submission
+tags:
+  - team:identity
+  - journey:account
+steps:
+  - type: start
+    nodes:
+      - query: "@type:action @action.name:\"click on login_submit\""
+  - type: stop
+    nodes:
+      - query: "@type:view @view.url_path:/account"
+  - type: error
+    nodes:
+      - query: "@type:resource @resource.url_path:/api/login @resource.status_code:401"

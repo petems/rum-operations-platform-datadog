@@ -1,0 +1,10 @@
+<h1>Checkout</h1>
+<p>Order total: <strong id="checkout-total">£0.00</strong></p>
+<form id="checkout-form" class="stack">
+  <label>Name on card <input id="name" required value="Rex Barker" /></label>
+  <label>Card number <input id="card" required value="4242 4242 4242 4242" inputmode="numeric" /></label>
+  <p class="hint">Use a card ending in 0002 to force a decline.</p>
+  <button id="pay-button" class="btn" type="submit" data-dd-action-name="pay">Pay now</button>
+  <p id="checkout-message" role="alert"></p>
+</form>
+<p><a href="/cart" data-dd-action-name="back_to_cart">← Back to cart</a></p>

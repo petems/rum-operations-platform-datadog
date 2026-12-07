@@ -1,0 +1,15 @@
+display_name: Product search
+description: Submitting a search until results come back.
+tags:
+  - team:catalogue
+  - journey:discovery
+steps:
+  - type: start
+    nodes:
+      - query: "@type:action @action.name:\"click on search_submit\""
+  - type: stop
+    nodes:
+      - query: "@type:resource @resource.url_path:/api/search @resource.status_code:200"
+  - type: error
+    nodes:
+      - query: "@type:resource @resource.url_path:/api/search @resource.status_code:>=500"

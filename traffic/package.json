@@ -1,0 +1,14 @@
+{
+  "name": "doggo-supplies-traffic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless browser sessions that walk the shop's journeys so RUM Operations get data",
+  "scripts": {
+    "start": "node journeys.mjs",
+    "install-browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
