@@ -87,7 +87,7 @@ The app injects failure through environment variables (`PAYMENT_DECLINE_RATE`, `
 
    A step sets exactly one of `nodes` (any query matches) or `composite` (`kind: all_of | in_order`, 2–16 `predicates`, optional `max_window_ms` up to 1,800,000). The module checks this at plan time.
 2. Open a PR. CI runs `fmt`, `validate` and `plan`, and posts the plan as a comment. `CODEOWNERS` routes review to the platform team.
-3. Merge to `master` and CI applies. Every operation gets the tags `managed_by:terraform`, `repo:...` and `env:sandbox`.
+3. Merge to `master` and CI applies. Plan and apply are opt-in: configure a remote state backend, add the `DD_API_KEY` and `DD_APP_KEY` secrets, then set the repo variable `ENABLE_DATADOG_CI=true`. Until then, CI only runs `fmt` and `validate`. Every operation gets the tags `managed_by:terraform`, `repo:...` and `env:sandbox`.
 
 Prototype step queries in the RUM Explorer first: if a query returns the events you expect there, it will drive the operation.
 
